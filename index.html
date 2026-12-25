@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-Modul PKKB D3 Asuransi Kesehatan</title><link rel="icon" href="logo.png"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><style>:root{color-scheme:light dark;--bg:light-dark(#f4f7fd,#0a1222);--card:light-dark(#ffffff,#101b33);--ink:light-dark(#0f1b33,#e3eaf8);--mute:light-dark(#4a5875,#a7b5d1);--line:light-dark(#d5def0,#22304f);--acc:light-dark(#1d4ed8,#93b4ff);--tint:light-dark(#eaf0fd,#15234a);--grad:linear-gradient(120deg,#1e3a8a 0%,#1d4ed8 55%,#0ea5e9 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.1;margin:6px 0 12px;font-weight:800}
+h2{font-size:clamp(22px,3.2vw,30px);line-height:1.2;margin:0 0 14px}
+h3{font-size:19px;margin:26px 0 8px;color:var(--acc)}
+h4{font-size:16.5px;margin:18px 0 6px}
+p{margin:0 0 12px}
+a{color:var(--acc)}
+ul,ol{margin:0 0 12px;padding-left:22px}li{margin:3px 0}
+.hero{background:var(--grad);color:#fff;padding:18px 0 34px;position:relative;overflow:hidden}
+.hero.prak{background:linear-gradient(120deg,#172554 0%,#1e40af 50%,#0284c7 100%)}
+.hero::after{content:"";position:absolute;right:-120px;top:-80px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 70%)}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;margin-bottom:26px}
+.back,.theme{color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.16);padding:10px 16px;border-radius:999px;border:0;cursor:pointer;font-family:inherit}
+.eyebrow{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px;opacity:.9;margin:0}
+.lead{font-size:18px;max-width:46em;opacity:.95}
+.toc{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.toc summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--acc)}
+.toc ol{margin:0 0 12px;columns:2;column-gap:28px}.toc li{break-inside:avoid}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 14px;margin:22px 0;box-shadow:0 1px 2px rgba(15,27,51,.05)}
+.scroll{overflow-x:auto;margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+th{background:#1e3a8a;color:#fff;text-align:left;padding:9px 11px;font-weight:700;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:8px 11px;vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--tint)}
+td.grp{font-weight:700;color:var(--acc);background:var(--tint)}
+.box{border-left:5px solid var(--acc);background:var(--tint);border-radius:12px;padding:14px 16px 4px;margin:14px 0}
+.box.warn{border-color:#ea580c}.box.key{border-color:#16a34a}.box.note{border-color:#64748b}
+.box .bt{font-weight:800;margin-bottom:6px}
+.src{color:var(--mute);font-size:15px}
+.quiz{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.quiz label{display:block;padding:6px 8px;border-radius:8px;cursor:pointer}.quiz label:hover{background:var(--tint)}
+.quiz .qq{margin-bottom:6px}
+.fb{font-weight:700;margin:8px 0}.fb.ok{color:#16a34a}.fb.no{color:#dc2626}
+details.acc{border:1px solid var(--line);border-radius:10px;margin:8px 0}details.acc>summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--acc)}details.acc>p{margin:0 12px 10px}
+textarea.ans{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:4px 0 14px}
+.foot{color:var(--mute);font-size:13.5px;padding:24px 0 40px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:16px 0}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
+.tile:hover{border-color:var(--acc)}.tile b{display:block;color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.kv td:first-child{font-weight:700;width:28%;color:var(--acc)}
+.tile.soon{opacity:.55;pointer-events:none}
+@media(max-width:640px){.card{padding:20px 16px 8px}.toc ol{columns:1}table{font-size:13.5px}
+.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8.5em}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;font-weight:700;color:var(--acc)}.stack td:empty{display:none}.stack td.grp{padding-left:0}.stack td.grp::before{content:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.top,.theme{display:none}.card{break-inside:auto;border:0;box-shadow:none}}
+</style></head><body>
+<header class="hero"><div class="wrap"><div class="top"><span class="back">PKKB · D3 Asuransi Kesehatan</span><button class="theme" type="button" aria-label="Ganti tema">◐</button></div>
+<p class="eyebrow">E-Modul · Semester Genap 2026/2027</p><h1>Penanggulangan Krisis Kesehatan pada Bencana</h1><p class="lead">Modul ajar dan modul praktikum untuk mahasiswa Program Studi D3 Asuransi Kesehatan, Jurusan Rekam Medis dan Informasi Kesehatan, Poltekkes Kemenkes Malang.</p></div></header>
+<main class="wrap"><section class="card"><h2>Modul Ajar</h2><p class="src">Materi teori per Sub-CPMK, lengkap dengan latihan mandiri interaktif dan penugasan terstruktur.</p><div class="grid"><a class="tile soon" href="ajar/511/index.html"><b>Modul Ajar 5.1.1 · TM 1–3</b>Konsep, Kebijakan, dan Tenaga Cadangan Kesehatan<br><small>Segera tersedia</small></a><a class="tile soon" href="ajar/512/index.html"><b>Modul Ajar 5.1.2 · TM 4–8</b>Sistem Komando, Perencanaan, RHA, dan SITREP<br><small>Segera tersedia</small></a><a class="tile soon" href="ajar/513/index.html"><b>Modul Ajar 5.1.3 · TM 9–11</b>Bantuan Hidup Dasar, Triage, dan Evakuasi<br><small>Segera tersedia</small></a><a class="tile" href="ajar/514/index.html"><b>Modul Ajar 5.1.4 · TM 12–14</b>Penjaminan, Registrasi, Dokumentasi, dan Verifikasi Klaim Korban Bencana</a><a class="tile soon" href="ajar/515/index.html"><b>Modul Ajar 5.1.5 · TM 15–16</b>Kolaborasi Interprofesional, PFA, dan Simulasi HCC<br><small>Segera tersedia</small></a></div></section>
+<section class="card"><h2>Modul Praktikum</h2><p class="src">Sintaks praktikum, kasus contoh, skenario kelompok, lembar kerja, dan rubrik penilaian.</p><div class="grid"><a class="tile soon" href="praktikum/511/index.html"><b>Modul Praktikum 5.1.1 · TM 1–3</b>Konsep, Kebijakan, dan Tenaga Cadangan Kesehatan<br><small>Segera tersedia</small></a><a class="tile soon" href="praktikum/512/index.html"><b>Modul Praktikum 5.1.2 · TM 4–8</b>Sistem Komando, Perencanaan, RHA, dan SITREP<br><small>Segera tersedia</small></a><a class="tile soon" href="praktikum/513/index.html"><b>Modul Praktikum 5.1.3 · TM 9–11</b>Bantuan Hidup Dasar, Triage, dan Evakuasi<br><small>Segera tersedia</small></a><a class="tile" href="praktikum/514/index.html"><b>Modul Praktikum 5.1.4 · TM 12–14</b>Penjaminan, Registrasi, Dokumentasi, dan Verifikasi Klaim Korban Bencana</a><a class="tile soon" href="praktikum/515/index.html"><b>Modul Praktikum 5.1.5 · TM 15–16</b>Kolaborasi Interprofesional, PFA, dan Simulasi HCC<br><small>Segera tersedia</small></a></div></section>
+<section class="card"><h2>Capaian Mata Kuliah</h2><p>Mahasiswa mampu mengintegrasikan konsep dan kebijakan, sistem komando, serta pertolongan dasar dengan penjaminan, dokumentasi, verifikasi, dan pelaporan klaim layanan kesehatan korban bencana dalam kolaborasi interprofesional, sebagai bekal peran tenaga cadangan kesehatan, sesuai SPO, prinsip pencegahan fraud, dan etika profesi asuransi kesehatan (C4, A4, P3).</p></section></main>
+<footer class="foot"><div class="wrap">Program Studi D3 Asuransi Kesehatan · Jurusan RMIK · Poltekkes Kemenkes Malang · 2027</div></footer>
+<script>(function(){var r=document.documentElement,k='pkkbaskes-theme';try{var t=localStorage.getItem(k);if(t)r.dataset.theme=t}catch(e){}document.querySelector('.theme').onclick=function(){var d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(e){}}})();</script></body></html>
