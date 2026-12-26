@@ -140,7 +140,7 @@ function state(){
   });
 }
 // ---- penulis ZIP (tanpa kompresi) ----
-const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0x9CB6E820^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
 function zip(files){
   const enc=new TextEncoder(),parts=[],cen=[];let off=0;
@@ -165,13 +165,13 @@ function zip(files){
 const X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const F='<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>';
 function P(t,o={}){return`<w:p><w:pPr>${o.c?'<w:jc w:val="center"/>':''}<w:spacing w:before="0" w:after="${o.a??60}"/></w:pPr><w:r><w:rPr>${F}${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}<w:sz w:val="${o.s||22}"/></w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r></w:p>`}
-function cell(v,w,o={}){const lines=(Array.isArray(v)?v:String(v).split('\n'));return`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.h?'<w:shd w:val="clear" w:color="auto" w:fill="FBD9BC"/>':''}</w:tcPr>${lines.map(l=>P(l,{b:o.h||o.b,s:19,a:0,c:o.c})).join('')}</w:tc>`}
+function cell(v,w,o={}){const lines=(Array.isArray(v)?v:String(v).split('\n'));return`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.h?'<w:shd w:val="clear" w:color="auto" w:fill="DBEAFE"/>':''}</w:tcPr>${lines.map(l=>P(l,{b:o.h||o.b,s:19,a:0,c:o.c})).join('')}</w:tc>`}
 function T(head,rows,ws,o={}){
-  const b='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="${o.nob?'nil':'single'}" w:sz="4" w:space="0" w:color="${o.nob?'auto':'8C5A3C'}"/>`).join('')+'</w:tblBorders>';
+  const b='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="${o.nob?'nil':'single'}" w:sz="4" w:space="0" w:color="${o.nob?'auto':'94A3C4'}"/>`).join('')+'</w:tblBorders>';
   const tw=ws.reduce((a,x)=>a+x,0);
   let x=`<w:tbl><w:tblPr><w:tblW w:w="${tw}" w:type="dxa"/>${b}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`;
   if(head)x+=`<w:tr><w:trPr><w:tblHeader/></w:trPr>${head.map((h,i)=>cell(h,ws[i],{h:1})).join('')}</w:tr>`;
-  for(const r of rows){if(r&&r.g){x+=`<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${tw}" w:type="dxa"/><w:gridSpan w:val="${ws.length}"/><w:shd w:val="clear" w:color="auto" w:fill="FDEBDC"/></w:tcPr>${P(r.g,{b:1,s:19,a:0})}</w:tc></w:tr>`;continue}x+=`<w:tr><w:trPr><w:cantSplit/>${o.minh?`<w:trHeight w:val="${o.minh}"/>`:''}</w:trPr>${r.map((v,i)=>cell(v,ws[i],{b:o.bf&&i===0,c:o.cc&&o.cc.includes(i)})).join('')}</w:tr>`;}
+  for(const r of rows){if(r&&r.g){x+=`<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${tw}" w:type="dxa"/><w:gridSpan w:val="${ws.length}"/><w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/></w:tcPr>${P(r.g,{b:1,s:19,a:0})}</w:tc></w:tr>`;continue}x+=`<w:tr><w:trPr><w:cantSplit/>${o.minh?`<w:trHeight w:val="${o.minh}"/>`:''}</w:trPr>${r.map((v,i)=>cell(v,ws[i],{b:o.bf&&i===0,c:o.cc&&o.cc.includes(i)})).join('')}</w:tr>`;}
   return x+'</w:tbl>';
 }
 function fmtDate(v){if(!v)return'';const[y,m,d]=v.split('-');const bl=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];return`${+d} ${bl[+m-1]} ${y}`}
