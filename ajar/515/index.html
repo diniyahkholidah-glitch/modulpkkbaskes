@@ -128,6 +128,9 @@ h3.prak{margin-top:34px;padding-top:14px;border-top:2px solid var(--line)}
 .hero::after{width:520px;height:520px;right:-150px;top:-130px;background:radial-gradient(circle,rgba(255,255,255,.20),rgba(255,255,255,0) 68%)}
 .hero .wrap{position:relative;z-index:1}
 .art{filter:drop-shadow(0 14px 30px rgba(2,10,30,.35))}
+
+[id]{scroll-margin-top:72px}
+@media(max-width:820px){[id]{scroll-margin-top:12px}}
 </style></head>
 <body><header class="hero "><div class="wrap">
 <div class="top"><a class="back" href="../../index.html#ajar">&#8592; Daftar Modul</a><span class="hdr-r"><span class="lbox"><img class="logo" src="../../logo.png" alt="Kemenkes Poltekkes Malang"></span><button class="theme" type="button" aria-label="Ganti tema terang atau gelap">&#9681;</button></span></div>
@@ -173,7 +176,7 @@ document.querySelector('.theme').onclick=function(){var d=r.dataset.theme==='dar
 document.querySelectorAll('.quiz').forEach(function(q){var a=+q.dataset.a,fb=q.querySelector('.fb');q.querySelectorAll('input').forEach(function(i){i.onchange=function(){fb.hidden=false;var ok=+i.value===a;fb.textContent=ok?'Tepat! Baca pembahasan untuk memperkuat pemahaman.':'Belum tepat. Coba lagi atau buka pembahasan.';fb.className='fb '+(ok?'ok':'no')}})});
 var key='pkkbaskes-MA/PKKB-AK/5.1.5/2027-';document.querySelectorAll('textarea.ans').forEach(function(t,i){try{t.value=localStorage.getItem(key+i)||''}catch(e){}t.oninput=function(){try{localStorage.setItem(key+i,t.value)}catch(e){}}});
 var links=[].slice.call(document.querySelectorAll('#nav a')),cur='',tk=0;
-function spy(){tk=0;if(!links.length)return;var id=links[0].dataset.h;links.forEach(function(a){var s=document.getElementById(a.dataset.h);if(s&&s.getBoundingClientRect().top<innerHeight*0.32)id=a.dataset.h});
+function spy(){tk=0;if(!links.length)return;var best=null,bt=-1e9;links.forEach(function(a){var s=document.getElementById(a.dataset.h);if(!s)return;var t=s.getBoundingClientRect().top;if(t<innerHeight*0.32&&t>bt){bt=t;best=a}});var id=best?best.dataset.h:links[0].dataset.h;
 if(id!==cur){cur=id;links.forEach(function(a){a.classList.toggle('on',a.dataset.h===id)});var a=links.filter(function(x){return x.dataset.h===id})[0];if(a&&a.parentElement.scrollTo)a.parentElement.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}}
 addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(spy)},{passive:true});spy();
 })();
