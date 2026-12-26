@@ -316,6 +316,6 @@ addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(spy)},{pass
 [].slice.call(document.querySelectorAll('#nav a,a.start')).forEach(function(a){var h=(a.getAttribute('href')||'').replace('#','');if(!h)return;
 a.addEventListener('click',function(e){var el=document.getElementById(h);if(!el)return;e.preventDefault();
 if(history.replaceState)history.replaceState(null,'','#'+h);
-var go=function(){el.scrollIntoView({block:'start'})};go();setTimeout(go,140);setTimeout(go,460);setTimeout(spy,500)})});
+var go=function(){var t=el.getBoundingClientRect().top+(window.scrollY||window.pageYOffset)-(innerWidth>820?72:10);try{window.scrollTo({top:t,behavior:'instant'})}catch(x){window.scrollTo(0,t)}};go();setTimeout(function(){go();spy()},180)})});
 })();
 </script></body></html>
