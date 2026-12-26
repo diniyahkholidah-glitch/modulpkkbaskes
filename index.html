@@ -48,11 +48,42 @@ textarea.ans{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px
 .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8.5em}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;font-weight:700;color:var(--acc)}.stack td:empty{display:none}.stack td.grp{padding-left:0}.stack td.grp::before{content:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.toc,.top,.theme{display:none}.card{break-inside:auto;border:0;box-shadow:none}}
+
+td.grp{font-weight:700;background:var(--tint);color:var(--acc)}
+.dlbar{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+.dlb{display:inline-flex;gap:10px;align-items:center;min-height:52px;padding:8px 16px 8px 10px;border-radius:14px;background:var(--card);border:2px solid var(--acc);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;line-height:1.25;cursor:pointer;font-family:inherit;text-align:left}
+.dlb:hover{background:var(--tint)}
+.dlb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dlb .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center}
+.dlb small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.dlb[disabled]{opacity:.5;cursor:not-allowed}
+.logf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:10px 0 14px}
+.logf label{font-size:14px;font-weight:700;color:var(--acc);display:flex;flex-direction:column;gap:4px}
+.logf input,.logt input[type=date],.logt input[type=text]{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:42px;width:100%}
+table.logt{min-width:640px}
+table.logt td{vertical-align:top;font-size:14.5px}
+table.logt td.v{text-align:center}
+table.logt td.v input{width:22px;height:22px;accent-color:#1d4ed8}
+table.logt tr.ok td{background:light-dark(#f0fdf4,#10251a)}
+.lognote{font-size:14.5px;color:var(--mute)}
+.logm{border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0;background:var(--card)}
+.logm.ok{border-color:#16a34a;box-shadow:0 0 0 2px light-dark(#dcfce7,#14532d) inset}
+.logh small{color:var(--acc);font-weight:700;font-size:13.5px}
+.logh h3{margin:4px 0 10px}
+.logf.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+table.logt tr.grp td{background:var(--tint);font-weight:700}
+table.logt tr.tot td{font-weight:700}
+.logv{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;font-weight:600;margin:12px 0 4px;padding:12px;border-radius:12px;background:var(--tint);cursor:pointer}
+.logv input{width:22px;height:22px;flex:none;accent-color:#1d4ed8;margin-top:2px}
+.dlb.sm{min-height:40px;padding:6px 12px}
+.logv{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:10px 0}
+.logv input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#1d4ed8}
+table.logt tr.tot td{font-weight:700;background:var(--tint)}
 </style></head><body>
 <header class="hero"><div class="wrap"><div class="top"><span class="back">PKKB · D3 Asuransi Kesehatan</span><button class="theme" type="button" aria-label="Ganti tema">◐</button></div>
 <p class="eyebrow">E-Modul · Semester Genap 2026/2027</p><h1>Penanggulangan Krisis Kesehatan pada Bencana</h1><p class="lead">Modul ajar dan modul praktikum untuk mahasiswa Program Studi D3 Asuransi Kesehatan, Jurusan Rekam Medis dan Informasi Kesehatan, Poltekkes Kemenkes Malang.</p></div></header>
-<main class="wrap"><section class="card"><h2>Modul Ajar</h2><p class="src">Materi teori per Sub-CPMK, lengkap dengan latihan mandiri interaktif dan penugasan terstruktur.</p><div class="grid"><a class="tile" href="ajar/511/index.html"><b>Modul Ajar 5.1.1 · TM 1–3</b>Konsep, Kebijakan, dan Tenaga Cadangan Kesehatan</a><a class="tile" href="ajar/512/index.html"><b>Modul Ajar 5.1.2 · TM 4–8</b>Sistem Komando, Perencanaan, RHA, dan SITREP</a><a class="tile" href="ajar/513/index.html"><b>Modul Ajar 5.1.3 · TM 9–11</b>Bantuan Hidup Dasar, Triage, dan Evakuasi</a><a class="tile" href="ajar/514/index.html"><b>Modul Ajar 5.1.4 · TM 12–14</b>Penjaminan, Registrasi, Dokumentasi, dan Verifikasi Klaim Korban Bencana</a><a class="tile" href="ajar/515/index.html"><b>Modul Ajar 5.1.5 · TM 15–16</b>Kolaborasi Interprofesional, PFA, dan Simulasi HCC</a></div></section>
-<section class="card"><h2>Modul Praktikum</h2><p class="src">Sintaks praktikum, kasus contoh, skenario kelompok, lembar kerja, dan rubrik penilaian.</p><div class="grid"><a class="tile" href="praktikum/511/index.html"><b>Modul Praktikum 5.1.1 · TM 1–3</b>Konsep, Kebijakan, dan Tenaga Cadangan Kesehatan</a><a class="tile" href="praktikum/512/index.html"><b>Modul Praktikum 5.1.2 · TM 4–8</b>Sistem Komando, Perencanaan, RHA, dan SITREP</a><a class="tile" href="praktikum/513/index.html"><b>Modul Praktikum 5.1.3 · TM 9–11</b>Bantuan Hidup Dasar, Triage, dan Evakuasi</a><a class="tile" href="praktikum/514/index.html"><b>Modul Praktikum 5.1.4 · TM 12–14</b>Penjaminan, Registrasi, Dokumentasi, dan Verifikasi Klaim Korban Bencana</a><a class="tile" href="praktikum/515/index.html"><b>Modul Praktikum 5.1.5 · TM 15–16</b>Kolaborasi Interprofesional, PFA, dan Simulasi HCC</a></div></section>
+<main class="wrap"><section class="card"><h2>Modul Ajar</h2><p class="src">Materi teori per Sub-CPMK, lengkap dengan latihan mandiri interaktif berkunci dan penugasan terstruktur.</p><div class="grid"><a class="tile" href="ajar/511/index.html"><b>Modul Ajar 5.1.1 · TM 1–3</b>Konsep, Kebijakan, dan Tenaga Cadangan Kesehatan</a><a class="tile" href="ajar/512/index.html"><b>Modul Ajar 5.1.2 · TM 4–8</b>Sistem Komando, Perencanaan, RHA, dan SITREP</a><a class="tile" href="ajar/513/index.html"><b>Modul Ajar 5.1.3 · TM 9–11</b>Bantuan Hidup Dasar, Triage, dan Evakuasi</a><a class="tile" href="ajar/514/index.html"><b>Modul Ajar 5.1.4 · TM 12–14</b>Penjaminan, Registrasi, Dokumentasi, dan Verifikasi Klaim Korban Bencana</a><a class="tile" href="ajar/515/index.html"><b>Modul Ajar 5.1.5 · TM 15–16</b>Kolaborasi Interprofesional, PFA, dan Simulasi HCC</a></div></section>
+<section class="card"><h2>Modul Praktikum</h2><p class="src">Setiap modul praktikum berdiri utuh dengan susunan BAB I Pendahuluan, BAB II Landasan Teori, BAB III Metode dan Luaran Pembelajaran, BAB IV Kegiatan Praktikum, BAB V Evaluasi dan Penilaian, BAB VI Penutup, Referensi, dan Lampiran. Logbook dapat diisi dan diunduh per pertemuan.</p><div class="grid"><a class="tile" href="praktikum/511/index.html"><b>Modul Praktikum 5.1.1 · TM 1–3</b>Konsep, Kebijakan, dan Tenaga Cadangan Kesehatan</a><a class="tile" href="praktikum/512/index.html"><b>Modul Praktikum 5.1.2 · TM 4–8</b>Sistem Komando, Perencanaan, RHA, dan SITREP</a><a class="tile" href="praktikum/513/index.html"><b>Modul Praktikum 5.1.3 · TM 9–11</b>Bantuan Hidup Dasar, Triage, dan Evakuasi</a><a class="tile" href="praktikum/514/index.html"><b>Modul Praktikum 5.1.4 · TM 12–14</b>Penjaminan, Registrasi, Dokumentasi, dan Verifikasi Klaim Korban Bencana</a><a class="tile" href="praktikum/515/index.html"><b>Modul Praktikum 5.1.5 · TM 15–16</b>Kolaborasi Interprofesional, PFA, dan Simulasi HCC</a></div></section>
 <section class="card"><h2>Capaian Mata Kuliah</h2><p>Mahasiswa mampu mengintegrasikan konsep dan kebijakan, sistem komando, serta pertolongan dasar dengan penjaminan, dokumentasi, verifikasi, dan pelaporan klaim layanan kesehatan korban bencana dalam kolaborasi interprofesional, sebagai bekal peran tenaga cadangan kesehatan, sesuai SPO, prinsip pencegahan fraud, dan etika profesi asuransi kesehatan (C4, A4, P3).</p></section></main>
 <footer class="foot"><div class="wrap">Program Studi D3 Asuransi Kesehatan · Jurusan RMIK · Poltekkes Kemenkes Malang · 2027</div></footer>
 <script>(function(){var r=document.documentElement,k='pkkbaskes-theme';try{var t=localStorage.getItem(k);if(t)r.dataset.theme=t}catch(e){}document.querySelector('.theme').onclick=function(){var d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(e){}}})();</script></body></html>
